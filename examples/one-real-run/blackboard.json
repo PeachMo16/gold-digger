@@ -1,0 +1,18 @@
+{
+  "paper": "https://arxiv.org/html/2510.01285v2",
+  "table": "S4.T1",
+  "metric": "Macro average (%) across KramaBench, DS-Bench and DA-Code",
+  "rows": [
+    { "model": "Qwen3-Coder", "DS-GRU": 1.21, "RAG": 3.87, "Master-Slave": 5.03, "Blackboard": 7.90 },
+    { "model": "Gemini 2.5 Flash", "DS-GRU": 4.32, "RAG": 14.52, "Master-Slave": 14.49, "Blackboard": 16.54 },
+    { "model": "Gemini 2.5 Pro", "DS-GRU": 7.71, "RAG": 18.51, "Master-Slave": 24.01, "Blackboard": 28.53 },
+    { "model": "Claude 4 Opus", "DS-GRU": 4.11, "RAG": 23.00, "Master-Slave": 27.63, "Blackboard": 31.43 }
+  ],
+  "cost": {
+    "figure": "A6.F21",
+    "model": "Gemini 2.5 Pro",
+    "benchmark": "KramaBench",
+    "sampleSize": 50,
+    "approximateCostMultipliers": { "RAG": 2.3, "Master-Slave": 1.8 }
+  }
+}

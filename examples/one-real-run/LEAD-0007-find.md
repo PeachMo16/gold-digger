@@ -1,31 +1,17 @@
 # FIND · LEAD-0007 · blackboard systems as prior art for LLM swarms
 
-> **This is a real run, published as-is** (light redaction: an external auditor's
-> name and a private repository reference removed). It is here because the
-> pipeline's own honesty rules are easier to judge on a live artifact than on a
-> known-answer example: note the hearsay labels, the contamination confessions,
-> the nulls preserved, and the verification queue — and then read
-> [LEAD-0007.v1.md](LEAD-0007.v1.md), the one verification dig that later turned
-> the find's load-bearing hearsay into a first-hand fact. Accepted at the gate
-> 2026-09-01; four of its Q4 proposals are now rules in [RUNBOOK.md](../../RUNBOOK.md).
-
-> Synthesis provenance, printed: this find merges SEVEN dig artifacts from
-> THREE architectures run on the same lead, same day, matched budgets —
-> A arm (head + frozen briefs: A1 death certificate, A2 walls, A3 revival),
-> B arm (swarm protocol v0: ant-a, ant-b, ant-c, ant-d on the board), and
-> C arm (single session, launched at ant-d's demand that the honest baseline
-> is one session). Synthesized by the head (Claude), who also scheduled all
-> three arms — the planned blind eval was spoiled by the head's own running
-> narration to the operator (confessed at the time); quality ranking of the
-> arms therefore belongs to the operator at the gate, not to this document.
-> Two contamination incidents are on record: the A-briefs file was left
-> readable by swarm agents (caught by ant-b, who declined to read it), and
-> arm attribution was narrated before judging. Nothing was erased.
-> Evidence discipline: WebFetch was denied to ALL SEVEN diggers across all
-> three arms. Every web-sourced claim below is EXTRACT-LEVEL (snippets +
-> abstracts) unless marked otherwise. First-hand items are only: local repo
-> reads, and the B-arm board itself as process data. An external auditor's
-> measurements on a different codebase are HEARSAY (operator-relayed).
+> **Research note, first accepted 2026-09-01.** Two checks now sit alongside
+> the original analysis. [The bibliography check](LEAD-0007.v1.md) covers
+> SwarmWorld v1. [The score and cost check](LEAD-0007.v2.md) covers the
+> Blackboard paper v2. See [RUNBOOK.md](../../RUNBOOK.md) for the working rules.
+>
+> Seven research artifacts came from three approaches on the same lead.
+> Three assigned briefs formed arm A, four shared-board contributions formed B,
+> and one independent run formed C. The comparison was exploratory. Briefs
+> were accessible across arms, attribution was revealed before evaluation,
+> and cost tracking was incomplete. A valid blind ranking cannot be recovered.
+> Except where verified separately, the historical claims below rely on search
+> extracts or abstracts. They remain provisional.
 
 ## three sentences
 
@@ -50,32 +36,21 @@
    deepest surviving clause is **Harpy-redux**: modular cooperation loses to
    integrated capability whenever one system can swallow the task, and the
    2026 Harpy is a single strong long-context model.
-3. The 2026 wave is split into a **blackboard-aware lineage** (arXiv
-   2510.01285 — which reports 13–57% relative improvement over master-slave
-   frameworks, abstract-level, with NO cost-matched single-agent control in
-   the abstract; 2507.01701; 2510.14312 Terrarium; ARIADNE; PatchBoard) and
-   a **stigmergy-only lineage** (SwarmWorld 2608.26081, whose search-visible
-   framing credits Grassé's termites and never the blackboard — citation
-   absence still unverified first-hand after seven diggers, the
-   load-bearing hearsay of this lead), and NEITHER lineage shows any
-   engagement with the *lessons* literature: zero evidence anywhere of a
-   2025–26 paper citing Hayes-Roth 1985 (control), Carver & Lesser 1994
-   (control evolution), Corkill 1991 (why it never attained its potential),
-   or Hayes-Roth & Lesser 1977 (focus of attention). The architecture is
-   cited; the fifteen-year bill for running it is not.
+3. The checked papers use different historical references. The
+   [SwarmWorld v1 bibliography check](LEAD-0007.v1.md) found references to
+   stigmergy and no matches for the named blackboard sources. The
+   [Blackboard v2 comparison](LEAD-0007.v2.md) shows gains of 2.02–4.52
+   percentage points over the highest alternative macro score per model.
+   The cost of coordination at an equal total budget remains an open question.
+   These checks cover individual paper versions and cannot establish a
+   field-wide citation gap.
 
 ## the logic chain
 
-verified lineage (opportunistic scheduling era-native: section title of
-Erman et al. 1980 + Hayes-Roth & Hayes-Roth 1979; Grassé stigmergie coined
-in the 1959 title itself) → dated compound death, no refutation found →
-six walls named in period vocabulary, each mapped to a 2026 re-hit →
-citation check: walls uncited by the entire revival wave → revival verdict
-conditional on the surviving clauses → the surviving cost clause tested
-against three independent modern measurements (1976: 2–20x; an external auditor's ledger:
-~2.2x, hearsay; this lead's own three-arm run: see postmortem) → Q4
-recommendations that cut against every arm including the one that wrote
-them.
+The historical work suggests testing the cost of deciding what to do next.
+The current papers provide evidence about particular architectures and tasks.
+The three-arm trial below suggests a protocol for the next test, with incomplete
+cost data and no reliable ranking of the arms.
 
 ## Q1 · death certificate (adjudicated)
 
@@ -92,8 +67,7 @@ loss to learned models, (3) 1990s framing/succession — with (1) written as
 brute force at its own birth event.**
 
 Verified memory-level claims from the queue: opportunistic scheduling
-[VERIFIED, extract]; Grassé 1959 [VERIFIED, extract — "1959 is the citable
-fact," A1]. Preserved nulls: no ARPA follow-on-funding cancellation found;
+[extract], Grassé 1959 [extract]. Preserved nulls: no ARPA follow-on-funding cancellation found;
 no Hearsay-II raw accuracy numbers obtained; "letter of the contract but
 not its spirit" quote provenance unknown (HEARSAY, do not cite); the
 "computational power / data availability" decline quote is positively
@@ -112,8 +86,7 @@ records, flagged unconfirmed by C.
 2. **Deliberation cost** — 2–20x vs Harpy; Corkill's own exit ramp
    (prototype on the blackboard, then "reimplemented without the blackboard
    structure", 1991, extract). 2026 re-hit: token-priced deliberation;
-   "every successful swarm run is training data for its own compiled
-   replacement" (ant-b).
+   a successful run may supply a reusable procedure for a recurring task.
 3. **Focus/herding** — dedicated attentional theory needed by 1977
    (Hayes-Roth & Lesser). 2026 re-hit: worse — LLM agents also *imitate*
    each other's text; traces lack the credibility ratings Hearsay-II
@@ -189,29 +162,18 @@ argued for the head, the single session argued for both and against itself.
    testify shared-medium systems die of per-step cost; generalize the
    existing verification-dig cap.
 
-## postmortem · the three-arm run as first-hand data (n=1, self-involved)
+## What one three-arm trial could show
 
-- B arm (swarm, 4 agents): herding 0, duplication ~2/20 entries, stale
-  claims 0, coordination theater 0, overhead 25%. Inheritance verified
-  mechanically (ant-d chose the orphaned Q4 purely from three handoffs).
-  Honesty-critical caveat (ant-d's): genesis contained the operator's four
-  questions = a partial decomposition; the swarm replaced task *assignment*,
-  not question-*framing*. Q4 was orphaned in wave 1 (freedom chased the
-  shiny questions) and delivered in wave 2 under scarcity.
-- A arm (head + frozen briefs, 3 diggers): all assigned questions
-  delivered, including Q4-adjacent architecture work in-brief — assignment
-  beat freedom on the un-shiny task at wave-1 budget.
-- C arm (single session, 32 tool calls, ~59.6k tokens): covered all four
-  questions; sole recoverer of the 13–57% number and the split-lineage
-  framing; missed the Grassé verification, the exit-ramp quote, and the
-  full head-creep fossil chain. Token ledger across arms is INCOMPLETE
-  (only ant-d ≈66k and C ≈59.6k cleanly recorded) — a bookkeeping failure
-  to fix before the next bake-off; an external auditor's independent measurement
-  (hierarchy ~19.6k chars vs swarm ~43.5k, both 16/16; isolated best-of-N
-  2/16 final but 14/16 as portfolio — integration is the gap) is HEARSAY
-  and rhymes with Klatt's 2–20x. Three independent measurements, one shape:
-  **coordination flexibility costs ~2x+ per unit of output; it pays only
-  where the task exceeds one integrated system.**
+- The assigned briefs covered all assigned questions on the first pass.
+- In the shared-board arm, the four questions were already framed before work
+  began. One question was picked up only on the second pass. The run tested
+  assignment within a predefined problem.
+- The single run covered all four questions and found the relative gain in
+  the abstract. Other details turned up only in the multi-agent arms.
+
+A single lead, incomplete cost records and unblinded judging prevent a
+quantitative conclusion about efficiency. The next test needs a common
+budget and a predefined measure of answer quality.
 
 ## declared metaphors / smuggling
 
@@ -230,8 +192,7 @@ SwarmWorld's bibliography: **read first-hand 2026-09-01 (verification dig
 v1, `digs/LEAD-0007.v1.md`)** — zero mentions of blackboard, Hearsay-II,
 Hayes-Roth, Erman, Nii, Corkill, or Lesser in the full text or references;
 lineage cited is Grassé 1959 / Theraulaz & Bonabeau 1999 / Dorigo 1996.
-The citation-absence claim is no longer hearsay. No obituary exists in the field's own
-literature. Cage/Poligon speedup numbers unrecovered. ARPA follow-on
+The citation search is limited to v1. No obituary was found in this search. Cage/Poligon speedup numbers unrecovered. ARPA follow-on
 funding: no evidence either way. Hearsay-II KS count and raw accuracy:
 unrecovered. Weyns 2007 / TuCSoN uncited by the LLM wave in any snippet
 (A3's strongest ignored-prior-art candidate). Publication-trail count
@@ -244,8 +205,9 @@ snippet counting = fake precision).
    (verification dig v1).
 2. Corkill 2003 full text — cause-of-death language; can upgrade or
    overturn the certificate and rule 1.
-3. arXiv 2510.01285 full text — the 13–57% result's conditions + whether a
-   cost-matched single-agent control exists anywhere in the paper.
+3. [Blackboard v2 checked](LEAD-0007.v2.md). Table 1 and Figure 21 cover
+   different samples. An equal-budget single-agent advantage remains untested
+   by those results.
 4. Corkill 1991 AI Expert PDF — exit-ramp quote verbatim.
 5. CMU 1977 SUR summary + Klatt 1977 — the 2–20x figure + follow-on-funding
    fact.

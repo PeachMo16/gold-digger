@@ -2,14 +2,32 @@
 
 [![check](https://github.com/PeachMo16/gold-digger/actions/workflows/check.yml/badge.svg)](https://github.com/PeachMo16/gold-digger/actions/workflows/check.yml)
 
-**Evidence-traced agent protocols for rediscovering overlooked research.**
+**Questions worth a second look.** I keep the question, the source that changed
+the answer, and the part that is still open.
 
-Much of what science abandons was never disproven. It was set aside by timing,
-ownership, fashion, or a badly-asked question — and those reasons expire, while
-the papers don't. gold-digger is a set of protocols for agent pipelines that
-re-read the discard pile, perform an autopsy on every find, and ask one question:
+| Question | What turned up |
+| --- | --- |
+| [提升了 57%，到底多答对了几题？](examples/one-real-run/LEAD-0007.v2.md) | From **5.03% to 7.90%**. The headline is a relative gain. The published macro average alone cannot tell us the number of extra correct answers. |
+| [多智能体用同一块黑板，花一样的钱还会赢吗？](examples/one-real-run/LEAD-0007.v2.md#再问一次如果双方花一样的钱呢) | The cost study uses just 50 questions and one model. The equal-budget question is still open. |
+| [Did SwarmWorld cite the older blackboard systems?](examples/one-real-run/LEAD-0007.v1.md) | The checked v1 text cites work on stigmergy. A search for the named blackboard references came up empty. |
+| [Does appearing in a table mean the author backed the idea?](examples/one-real-run/LEAD-0005.v1.md) | Reading the table headings moved the entries into a randomly selected comparison group. The original attribution fell apart. |
 
-**Does the cause of death still hold?**
+**[Download the interactive comparison · 中文 / English](https://github.com/PeachMo16/gold-digger/releases/download/v0.3.0/blackboard.html)**
+
+Open the file locally and switch models and baselines. All calculations work offline.
+The input is the [published score table](examples/one-real-run/blackboard.json).
+No account, keys or research workspace required.
+
+```sh
+git clone https://github.com/PeachMo16/gold-digger.git
+cd gold-digger
+npm run exhibit
+node tools/exhibit.mjs --json
+node tools/exhibit.mjs --html > blackboard.html
+```
+
+Gold Digger also contains the research protocols behind these notes. The recurring
+question is why a once-promising idea went quiet, and whether that reason still holds.
 
 ## a forty-year-old craft
 
@@ -123,15 +141,11 @@ Without these, an automated miner degrades into an automated hoarder:
 
 One real run and two known-answer tests:
 
-- [examples/one-real-run/](examples/one-real-run/) — **a live find, published as-is**:
-  1970s–80s blackboard systems (Hearsay-II, BB1) as unacknowledged prior art for
-  2026 LLM swarm papers. Seven diggers across three architectures, every web claim
-  labeled extract-level because fetching was denied, one load-bearing claim marked
-  hearsay — and the single verification dig that later settled it first-hand
-  (SwarmWorld's full text: zero blackboard citations). The find's own verdict on
-  swarms is applied to the pipeline that produced it: one digger unless you can say
-  why one session can't absorb the lead. Read it for the honesty machinery, not the
-  history.
+- [Blackboard systems and LLM swarms](examples/one-real-run/LEAD-0007-find.md)
+  started with a comparison of three research workflows. Two claims now have
+  follow-up notes, one on [citation history](examples/one-real-run/LEAD-0007.v1.md)
+  and one on [the performance denominator](examples/one-real-run/LEAD-0007.v2.md).
+  The original run lacked a complete cost ledger and blind judging.
 - [examples/one-real-run/LEAD-0005-death.md](examples/one-real-run/LEAD-0005-death.md)
   — **a real death file**: a lead spun off from an accepted find, dug by one digger
   in 35 tool calls, found to be mis-posed at birth (the primary source never made
@@ -147,7 +161,7 @@ One real run and two known-answer tests:
   seductive anomaly, killed on the truth axis by a sweat-contamination analysis.
   A correct death, and a death file worth keeping.
 
-## quick start
+## Optional research workflow
 
 ```
 git clone https://github.com/PeachMo16/gold-digger && cd gold-digger
@@ -184,19 +198,22 @@ npm test                       # the checker against its fixtures + the empty te
 The `/dig` skill runs it after every write. CI runs it on the shipped templates, so
 an empty mine is always a valid mine.
 
-## after the find: a reusable research library
+## A local research library
 
 A find can now carry a candidate use, explicit prerequisites, and one proposed
 next test with a deliverable, pass/fail criteria and a budget ceiling. Search
 your existing mine in English or Chinese; uncatalogued Markdown remains
 searchable without pretending an application has been validated.
 
+On a fresh clone, `npm run demo:library` builds an isolated synthetic example.
+The following commands use your own initialized `data/` directory or an existing
+mine specified with `--root`. See [first-time setup](RUNBOOK.md#bootstrap).
+
 ```
 npm run library -- ask "when is swarm coordination worth the cost"
 npm run library -- ask "多智能体什么时候值得用"
 npm run library -- show LEAD-0007
 npm run library -- review
-npm run demo:library
 ```
 
 Cards pin quoted local evidence. New support, challenges, changed conditions
@@ -229,14 +246,10 @@ recording events, handling corrections and the current limits.
 
 ## provenance
 
-Idea: [PeachMo16](https://github.com/PeachMo16). Built: Claude. Audited: Codex —
-including the review that caught this README overclaiming its own citations,
-which is the failure mode the whole pipeline exists to prevent. The pattern comes
-from the same observation behind [uncle-watch](https://github.com/PeachMo16/uncle-watch):
-learn a system's routine, then read the deviations — the value is always in the gap.
-
-And yes, the name is both kinds of gold digger. We're told the polite term is
-*sleeping-beauty revival*. We kept ours.
+[PeachMo16](https://github.com/PeachMo16) · AI-assisted implementation and review.
+Another place to follow a number back to its source is
+[Uncle Watch](https://github.com/PeachMo16/uncle-watch), where a zero balance in
+a filing turned out to have a footnote.
 
 ## references
 

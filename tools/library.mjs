@@ -17,6 +17,7 @@ const HELP = `gold-digger library — turn previous research into proposed next 
 All commands support --root <mine> (default data) and --json.
 Reading/searching never calls a model, fetches the web, or changes research verdicts.
 Cards are planning hypotheses; source matches and test outcomes are not validation.
+For a public example run npm run exhibit. For a temporary mine run npm run demo:library.
 See LIBRARY.md for the card/event contract and a runnable synthetic demo.`;
 
 function compact(entry) {

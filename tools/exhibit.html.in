@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>57% · Gold Digger</title>
+<style>
+:root{color-scheme:light;--paper:#f8f5ec;--ink:#172c29;--grey:#4d625b;--green:#006954;--orange:#b63a12;--rule:#c9c9b8;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;margin:auto;padding:0 44px 34px}header,footer,.row,.controls,.key{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:23px 0;border-bottom:2px solid var(--ink)}.label,header,footer,.axis,.key{font:600 12px/1.5 var(--mono);letter-spacing:.055em}
+.label{color:var(--green)}.brand{display:flex;gap:12px;align-items:center;font-size:16px;letter-spacing:.075em}
+.gem{background:#edb343;border:1px solid #985b18;width:21px;height:21px;transform:rotate(30deg);box-shadow:inset 4px 4px 0 #ffdc83}
+button,select{font:inherit;color:var(--ink);background:transparent;border:1px solid #8e9687;border-radius:4px;padding:7px 12px;cursor:pointer}
+button{min-height:38px}button:hover,select:hover{background:#edeade}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+h1{font:650 clamp(32px,4.9vw,62px)/1.16 Georgia,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:-.045em;margin:18px 0}
+h1 em{color:var(--orange);font-style:normal}p{margin:0 0 12px;max-width:54em}h2{font-size:22px;line-height:1.35;margin:10px 0}
+.intro{padding:42px 0 30px}.intro p{font-size:18px;color:var(--grey)}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+.controls{justify-content:flex-start;flex-wrap:wrap;gap:20px;border-top:1px solid var(--rule);padding:21px 0}
+label{display:flex;align-items:center;gap:10px;color:var(--grey);font-size:14px}select{font-weight:600;font-size:15px;background:#fffdf6;min-height:42px}
+.result{display:grid;grid-template-columns:1.5fr 1fr 1fr;border-block:1px solid var(--ink);margin:4px 0 29px}
+.result>div{padding:20px 14px 20px 0}.result>div+div{border-left:1px solid var(--rule);padding-left:25px}
+big{display:block;font:500 clamp(24px,3.5vw,40px)/1.3 Georgia,serif;letter-spacing:-.025em;margin-bottom:5px;white-space:nowrap}
+#relative{color:var(--orange)}#points{color:var(--green)}.note,small,.axis,.key{color:var(--grey);font-size:13px}
+.key{justify-content:flex-start;flex-wrap:wrap;margin:8px 0 14px;font-weight:500;letter-spacing:0}.key span:before{content:"";display:inline-block;width:14px;height:9px;background:#7a8f89;margin-right:7px}.key span+span:before{background:var(--green)}
+.chart{display:grid;grid-template-columns:160px 1fr 82px;column-gap:15px;align-items:center;row-gap:11px}
+.chart .name{grid-column:1}.axis{grid-column:2;grid-row:1;display:grid;grid-template-columns:repeat(7,1fr) 0;letter-spacing:0;font-size:11px}
+.axis span{transform:translateX(-50%);width:max-content}.axis span:last-child{transform:translateX(-75%)}
+@media(min-width:711px){#ref,.bar.base,#v1{grid-row:2}.name:not(#ref),.bar:not(.base),#v2{grid-row:3}.bar{grid-column:2}.value{grid-column:3}}
+.bar{height:24px;background:linear-gradient(to right,#daddd1 1px,transparent 1px) 0 0/14.28571% 100%;border-right:1px solid #daddd1;display:flex;align-items:center}
+.bar i{background:var(--green);height:17px}.bar.base i{background:#7a8f89}.value{font:600 16px var(--mono);text-align:right}
+#explain{margin:24px 0 0;padding:15px 18px;border-left:3px solid #d59413;background:#f5ecd2;line-height:1.7}
+details{margin:20px 0 30px;border-block:1px solid var(--rule);padding:12px 0}summary{cursor:pointer;font-weight:600}table{border-collapse:collapse;width:100%;text-align:right;margin-top:12px}td,th{padding:10px 6px;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left}th{font-size:13px}td{font-size:15px}tr.current{background:#e1eee3;font-weight:600}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin:35px 0;color:var(--grey)}.bottom h2{color:var(--ink)}
+footer{flex-wrap:wrap;padding-top:20px;border-top:2px solid var(--ink);letter-spacing:0}footer a{display:inline-block}
+@media(max-width:710px){main{padding:0 20px 28px}.intro{padding:30px 0 15px}.intro p{font-size:16px}.brand{font-size:13px}.controls{display:grid;gap:12px;grid-template-columns:1fr}
+label{justify-content:space-between}select{width:64%;min-width:0}.result{grid-template-columns:1fr 1fr}.result>div{padding:14px 0}.result>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--rule)}
+.result>div:nth-child(2){border:0;padding-left:0}.result>div+div{padding-left:15px}big{font-size:29px}.chart{grid-template-columns:1fr auto;gap:3px 9px}.chart .name{grid-column:1/-1;font-size:13px}.axis{grid-column:1;grid-row:1}.bar{grid-column:1}.value{font-size:13px}.key{display:none}
+.bottom{grid-template-columns:1fr;gap:18px}.row{flex-wrap:wrap}table{table-layout:fixed}td,th{font-size:12px;padding:8px 3px;overflow-wrap:anywhere}td:first-child,th:first-child{width:30%}.label{font-size:11px}}
+@media print{button,select,.controls{display:none}body{print-color-adjust:exact}main{padding:0}.bottom{gap:24px}header,.intro,.result>div{padding-block:10px}}
+</style>
+<main>
+<header><span class="brand"><i class="gem" aria-hidden="true"></i> GOLD DIGGER</span><button id="lang" type="button">English</button></header>
+<section class="intro">
+<div class="label">007 / 02 &nbsp; · &nbsp; BLACKBOARD &nbsp; / &nbsp; ARXIV 2510.01285v2</div>
+<h1><span data-en="A " data-zh="提升了 ">提升了 </span><em>57%</em><span data-en=" gain. How many more correct answers?" data-zh="，多答对了几题？">，多答对了几题？</span></h1>
+<p data-en="A macro average alone cannot give us a count. We can recover where 57% came from, and see which model gained the most points.">仅凭宏平均，算不出多答对的题数。能算出来的是 57% 从哪来，以及换成百分点后，谁进步最多。</p>
+</section>
+<noscript>Qwen3-Coder · 5.03% → 7.90% · +2.87 pp · +57.06% relative. Enable JavaScript for the interactive comparisons.</noscript>
+<div class="controls">
+<label><span data-en="Model">底座模型</span><select id="model"></select></label>
+<label><span data-en="Compare with">拿谁作对照</span><select id="method"><option value="best" data-en="Best alternative">各自最强对照</option><option>Master-Slave</option><option>RAG</option><option>DS-GRU</option></select></label>
+</div>
+<section aria-live="polite" aria-atomic="true">
+<div class="result">
+<div><big id="score"></big><small data-en="Macro average · across three benchmarks">三个基准的宏平均</small></div>
+<div><big id="points"></big><small data-en="Percentage points">增加了多少个百分点</small></div>
+<div><big id="relative"></big><small data-en="Relative change">相对增幅</small></div>
+</div>
+<div class="row"><h2 id="name"></h2><a href="https://arxiv.org/html/2510.01285v2#S4.T1" data-en="Read Table 1 ↗">查原文表 1 ↗</a></div>
+<div class="key"><span data-en="Reference">对照方法</span><span>Blackboard</span></div>
+<div class="chart">
+<div class="axis"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35%</span></div>
+<div class="name" id="ref"></div><div class="bar base"><i id="bar1"></i></div><div class="value" id="v1"></div>
+<div class="name">Blackboard</div><div class="bar"><i id="bar2"></i></div><div class="value" id="v2"></div>
+</div>
+<p id="explain"></p>
+</section>
+<details open>
+<summary data-en="All four models under this comparison">用同一种对照规则，看四个模型</summary>
+<table><thead><tr><th data-en="Model">模型</th><th data-en="Reference">对照</th><th data-en="Points">百分点</th><th data-en="Relative">相对增幅</th></tr></thead><tbody></tbody></table>
+</details>
+<div class="bottom">
+<section><div class="label">01 &nbsp; / &nbsp; THE DENOMINATOR</div>
+<h2 data-en="The ranking flips">换个算法，第一名就换了</h2>
+<p data-en="Against the strongest alternative for each model, Qwen3-Coder has the largest relative gain. Gemini 2.5 Pro gains the most points. For Flash, RAG narrowly beats Master-Slave, 14.52% to 14.49%.">各自和最强对照比，Qwen3-Coder 相对增幅最大，Gemini 2.5 Pro 提升的百分点最多。还有个容易看漏的地方，Flash 的 RAG 以 14.52% 略高于 Master-Slave 的 14.49%。</p></section>
+<section><div class="label">02 &nbsp; / &nbsp; THE OPEN QUESTION</div>
+<h2 data-en="Would it win on the same budget?">如果花一样的钱，还能赢吗？</h2>
+<p data-en="A separate sample of 50 KramaBench questions used Gemini 2.5 Pro. Blackboard cost about 2.3× RAG and 1.8× Master-Slave per question. Combining this sample with the overall scores above would mix populations. The equal-budget result remains open.">另一个成本实验只用了 Gemini 2.5 Pro 和 50 道 KramaBench 题。Blackboard 每题花费约为 RAG 的 2.3 倍、Master-Slave 的 1.8 倍。样本不同，不能把上面的总成绩除以这里的成本来回答。</p>
+<a href="https://arxiv.org/html/2510.01285v2#A6.F21" data-en="Read Figure 21 ↗">查成本实验图 21 ↗</a></section>
+</div>
+<footer><span data-en="Recomputed from published scores · No models rerun">按论文公布的数值复算 · 未重跑模型</span><a href="https://github.com/PeachMo16/gold-digger/blob/v0.3.0/examples/one-real-run/LEAD-0007.v2.md" data-en="Methods &amp; sources ↗">怎么算的 ↗</a></footer>
+</main>
+<script>
+const reports = /* REPORTS */;
+const byId = id => document.getElementById(id);
+const model = byId('model'), method = byId('method');
+let en = false;
+reports.best.rows.forEach((r, i) => model.add(new Option(r.model, String(i))));
+document.querySelectorAll('[data-en]').forEach(el => { el.dataset.zh = el.textContent; });
+function render() {
+  const list = reports[method.value].rows, row = list[Number(model.value)];
+  const pct = n => n.toFixed(2) + '%';
+  const rel = r => r.relative === null ? '—' : '+' + pct(r.relative);
+  byId('score').textContent = pct(row.baseline) + ' → ' + pct(row.blackboard);
+  byId('points').textContent = '+' + row.points.toFixed(2);
+  byId('relative').textContent = rel(row);
+  byId('name').textContent = row.model;
+  byId('ref').textContent = row.comparator;
+  [row.baseline,row.blackboard].forEach((n,i) => {
+    byId('v'+(i+1)).textContent = pct(n);
+    byId('bar'+(i+1)).style.width = n / 35 * 100 + '%';
+  });
+  const a = row.baseline.toFixed(2), b = row.blackboard.toFixed(2), p = row.points.toFixed(2);
+  byId('explain').textContent = b + ' − ' + a + ' = ' + p + (en ? ' percentage points. ' : ' 个百分点。') +
+    (row.baseline === 0 ? (en ? 'Relative change is undefined.' : '分母为零，无法计算相对变化。') :
+      p + ' ÷ ' + a + ' ≈ ' + pct(row.relative) + (en ? ' relative to the reference.' : '，这才是相对增幅。'));
+  const body = document.querySelector('tbody');
+  body.replaceChildren();
+  for (const r of list) {
+    const tr = body.insertRow();
+    if (r === row) tr.className = 'current';
+    for (const s of [r.model, r.comparator, '+'+r.points.toFixed(2), rel(r)]) tr.insertCell().textContent = s;
+  }
+}
+byId('lang').onclick = () => {
+  en = !en;
+  document.documentElement.lang = en ? 'en' : 'zh-Hans';
+  byId('lang').textContent = en ? '中文' : 'English';
+  document.querySelectorAll('[data-en]').forEach(el => { el.textContent = en ? el.dataset.en : el.dataset.zh; });
+  render();
+};
+model.onchange = method.onchange = render;
+render();
+</script>
+</html>

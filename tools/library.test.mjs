@@ -140,3 +140,14 @@ test('CLI supports machine-readable plans, rejects invalid limits, and diagnoses
   assert.equal(run('review').status, 1);
   assert.ok(check(root).errors.some((e) => e.startsWith('library:')));
 });
+
+test('a clean checkout explains the public examples without creating a private mine', (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), 'gold-fresh-'));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const r = spawnSync(process.execPath, [new URL('./library.mjs', import.meta.url).pathname, 'ask', '多智能体什么时候值得用'], { encoding: 'utf8', cwd });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /npm run exhibit/);
+  assert.match(r.stderr, /npm run demo:library/);
+  assert.ok(!r.stderr.includes(cwd));
+  assert.deepEqual(readdirSync(cwd), []);
+});

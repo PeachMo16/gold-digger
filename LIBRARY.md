@@ -5,13 +5,17 @@ retrieve related past work, inspect a **proposed** use and bounded next test, an
 bring it back for review when evidence changes. It uses Node's standard library:
 no dependencies, credentials, model calls, database service or scheduled watcher.
 
+On a fresh clone, `npm run exhibit` reproduces a published comparison and
+`npm run demo:library` creates a temporary synthetic library. The commands
+below require [an initialized mine](RUNBOOK.md#bootstrap). Use `--root <mine>`
+to point at a different directory.
+
 ```sh
 npm run library -- ask "when is swarm coordination worth the cost"
 npm run library -- ask "多智能体什么时候值得用"
 npm run library -- show LEAD-0007
 npm run library -- review
 npm run library -- list --json
-npm run demo:library
 ```
 
 The demo creates an isolated temporary mine containing explicitly synthetic

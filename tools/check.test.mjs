@@ -23,6 +23,8 @@ test('a well-formed mine passes with no errors', () => {
 
 test('the shipped templates pass (an empty mine is a valid mine)', () => {
   const r = check(new URL('../templates/', import.meta.url).pathname);
+  assert.equal(r.leads, 0);
+  assert.deepEqual(r.warnings, []);
   assert.deepEqual(r.errors, []);
 });
 

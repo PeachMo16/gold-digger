@@ -51,7 +51,9 @@ function pinSource(root, source) {
 export function readLeads(root) {
   const leads = new Map();
   const path = join(root, 'queue.md');
-  if (!existsSync(path)) fail(`queue.md missing in ${root}`);
+  if (!existsSync(path)) fail('queue.md missing. Use --root <mine> to choose an existing library. ' +
+    'For the public case run npm run exhibit. For a temporary library run npm run demo:library. ' +
+    'See RUNBOOK.md for first-time setup.');
   for (const line of read(path).split('\n')) {
     const m = line.match(/^- \[([^\]]+)\] (LEAD-\d{4})\b(.*)$/);
     if (!m) continue;

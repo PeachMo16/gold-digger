@@ -6,7 +6,9 @@ Format: `- [status] LEAD-ID · domain · one-line description · source · prior
 
 ## leads
 
-- [proposed] LEAD-0001 · <domain> · <what and why it smells interesting> · human · high
+Example only (replace this line with your first lead)
+
+`- [proposed] LEAD-0001 · <domain> · <question and why it is interesting> · human · high`
 
 ## parked (uncertain / barren with live tripwires)
 

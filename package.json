@@ -1,6 +1,6 @@
 {
   "name": "gold-digger",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Evidence-traced research protocols, a local reusable-find library, and a checker for the mine's rules.",
   "type": "module",
@@ -8,8 +8,11 @@
     "check": "node tools/check.mjs",
     "library": "node tools/library.mjs",
     "demo:library": "node tools/library-demo.mjs",
-    "test": "node --test tools/*.test.mjs"
+    "test": "node --test tools/*.test.mjs",
+    "exhibit": "node tools/exhibit.mjs"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "license": "MIT"
 }
